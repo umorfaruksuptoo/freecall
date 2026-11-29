@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report abuse | FreeCall</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span>FreeCall<small>.site</small></span></a>
+    <nav aria-label="Main"><a href="/">Back to home</a></nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Report an unwanted call</h2>
+      <p class="hint">Got a call from FreeCall that was a prank, harassment or spam? Tell us your number. We will find which connection called it, review, and block it.</p>
+      <p class="hint"><strong>Fastest way:</strong> ring the number that called you and press 8. That blocks the caller straight away. Press 9 to never be called by FreeCall again.</p>
+      <form id="rform" novalidate>
+        <label class="lbl" for="rnum">Your phone number that got the call</label>
+        <input id="rnum" type="tel" inputmode="tel" placeholder="+8801712345678" autocomplete="tel" class="full">
+        <label class="lbl mt" for="rnote">What happened? (optional)</label>
+        <textarea id="rnote" maxlength="500" placeholder="For example: silent calls every hour"></textarea>
+        <button class="btn go" type="submit">Send report</button>
+        <p id="rmsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer><p>We use your number only to find and block the caller. Reports are deleted after 30 days.</p></footer>
+</div>
+<script src="/report.js"></script>
+</body>
+</html>

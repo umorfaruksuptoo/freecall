@@ -1,0 +1,27 @@
+# Untested reference stack. Pin image versions before production.
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    restart: unless-stopped
+    volumes:
+      - ./asterisk/etc:/etc/asterisk
+      - ./asterisk/sounds/custom:/var/lib/asterisk/sounds/custom
+    ports:
+      - "8089:8089"                  # SIP over wss for browsers
+      - "10000-10100:10000-10100/udp" # media
+      # 8088 (ARI) is intentionally NOT published.
+  coturn:
+    image: coturn/coturn:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [asterisk]
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3000:3000"

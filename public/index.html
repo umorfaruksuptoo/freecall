@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreeCall: free emergency calls</title>
+<meta name="description" content="FreeCall is an open source service for free emergency calls from your browser. Never use it to abuse or disturb anyone.">
+<meta name="theme-color" content="#17703a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="FreeCall home">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span>FreeCall<small>.site</small></span>
+    </a>
+    <nav aria-label="Main"><span class="pill">Open source</span><a href="/report.html">Report abuse</a></nav>
+  </header>
+
+  <section class="warn" aria-labelledby="warn-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    <div>
+      <h1 id="warn-title">For emergencies only. Never abuse or disturb anyone.</h1>
+      <p>Do not prank, harass, threaten or spam. Real people answer these calls, and they may be in real trouble.</p>
+      <p>Every call is traced to its caller. Misuse gets your connection blocked.</p>
+    </div>
+  </section>
+
+  <main class="layout">
+    <div class="col">
+      <div id="blocked" class="notice hidden" role="alert"><strong id="blocked-title"></strong><span id="blocked-body"></span></div>
+
+      <section class="card" aria-label="Your free time today">
+        <div class="status">
+          <div class="ring" role="img" aria-label="Free time left today">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42"/><circle class="bar" id="bar" cx="50" cy="50" r="42"/></svg>
+            <b id="ringtime">5:00</b>
+          </div>
+          <dl>
+            <dt>Free time left today</dt><dd id="left">Checking…</dd>
+            <dt>Your virtual number</dt>
+            <dd class="vn"><span id="vn">…</span><span id="badge" class="badge hidden"></span><button id="copy" class="copy hidden" type="button">Copy</button></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="dialer" class="card" aria-labelledby="dial-title">
+        <h2 id="dial-title">Make an emergency call</h2>
+        <form id="form" novalidate>
+          <label class="step" for="num"><i>1</i>Who do you need to reach?</label>
+          <select id="cc" aria-label="Country"></select>
+          <input id="num" type="tel" inputmode="tel" autocomplete="off" placeholder="Phone number" aria-describedby="numhint">
+          <div id="preview" aria-live="polite"></div>
+          <p id="numhint" class="hint">Type the number without the country code. You can also paste a full number starting with +.</p>
+
+          <fieldset>
+            <legend class="step"><i>2</i>What is the emergency?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="reason" value="medical"><span><b aria-hidden="true">🩺</b>Medical</span></label>
+              <label class="chip"><input type="radio" name="reason" value="accident"><span><b aria-hidden="true">🚗</b>Accident</span></label>
+              <label class="chip"><input type="radio" name="reason" value="fire-rescue"><span><b aria-hidden="true">🔥</b>Fire or rescue</span></label>
+              <label class="chip"><input type="radio" name="reason" value="safety"><span><b aria-hidden="true">🛡️</b>Danger to someone</span></label>
+              <label class="chip"><input type="radio" name="reason" value="missing-person"><span><b aria-hidden="true">🔎</b>Missing person</span></label>
+              <label class="chip"><input type="radio" name="reason" value="other-urgent"><span><b aria-hidden="true">❗</b>Other urgent</span></label>
+            </div>
+            <label class="sr" for="note">What is happening? (optional)</label>
+            <textarea id="note" class="mt" maxlength="300" rows="2" placeholder="Optional: say briefly what is happening. For example, my father collapsed and we need someone to come"></textarea>
+            <p class="hint">An automated system reads this to help stop misuse. Never type passwords or card numbers.</p>
+          </fieldset>
+
+          <div class="step"><i>3</i>Confirm</div>
+          <label class="pledge"><input id="pledge" type="checkbox"><span>This is a real emergency. I will not abuse, prank or disturb anyone.</span></label>
+
+          <button id="call" class="btn go" type="submit" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call now
+          </button>
+          <p id="msg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="review" class="notice hidden" role="alertdialog" aria-labelledby="review-title" aria-describedby="review-msg">
+          <strong id="review-title">Is this a real emergency?</strong>
+          <span id="review-msg"></span>
+          <button id="review-yes" type="button" class="btn stop">Yes, someone needs urgent help. Continue</button>
+          <button id="review-no" type="button" class="btn quiet">No, cancel the call</button>
+        </div>
+      </section>
+
+      <section id="incall" class="card incall hidden" aria-live="polite">
+        <span class="state"><span class="pulse" aria-hidden="true"></span><span id="state">Connecting…</span></span>
+        <p id="calling" class="who"></p>
+        <div class="dial" role="img" aria-label="Call time left">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" id="callbar" cx="50" cy="50" r="44"/></svg>
+          <div id="clock" class="big">5:00</div>
+        </div>
+        <p class="hint">The call ends by itself when your free time runs out.</p>
+        <div class="row">
+          <button id="mute" class="btn quiet" type="button" aria-pressed="false">Mute</button>
+          <button id="hang" class="btn stop" type="button">Hang up</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col side">
+      <details id="tels" class="card">
+        <summary><strong>In immediate danger? Dial your national emergency number first</strong></summary>
+        <p class="hint">FreeCall cannot dial emergency services. Tap a number to call it from your phone:</p>
+        <div class="tels">
+          <a class="tel" href="tel:999"><b>999</b><span>Bangladesh</span></a>
+          <a class="tel" href="tel:112"><b>112</b><span>India</span></a>
+          <a class="tel" href="tel:15"><b>15</b><span>Pakistan police</span></a>
+          <a class="tel" href="tel:1122"><b>1122</b><span>Pakistan rescue</span></a>
+          <a class="tel" href="tel:119"><b>119</b><span>Sri Lanka</span></a>
+          <a class="tel" href="tel:1990"><b>1990</b><span>Sri Lanka ambulance</span></a>
+          <a class="tel" href="tel:100"><b>100</b><span>Nepal police</span></a>
+          <a class="tel" href="tel:102"><b>102</b><span>Nepal ambulance</span></a>
+          <a class="tel" href="tel:101"><b>101</b><span>Nepal fire</span></a>
+          <a class="tel" href="tel:119"><b>119</b><span>Maldives police</span></a>
+          <a class="tel" href="tel:102"><b>102</b><span>Maldives ambulance</span></a>
+        </div>
+        <p class="hint">Bhutan and Afghanistan: use your local emergency number. Use FreeCall to reach family, neighbours or a helper who can get to you, when you have no credit or no phone of your own.</p>
+      </details>
+
+      <section class="card" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>Allow your microphone when asked.</li>
+          <li>Choose the country, enter the number, pick the kind of emergency, and confirm.</li>
+          <li>You get 5 free minutes a day from your connection. When time is up, the call ends.</li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="rules-title">
+        <h2 id="rules-title">What gets you blocked</h2>
+        <ul class="rules">
+          <li>Prank, silent, repeated or very short calls</li>
+          <li>Calling the same person again and again</li>
+          <li>Using a VPN, proxy or Tor to get around the daily limit</li>
+          <li>Any call a person reports as abuse. We find which connection made it and block it.</li>
+        </ul>
+        <p class="hint">Got a call from us you did not want? Ring the number back and press 8 to report it, or <a href="/report.html">report it here</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>FreeCall</strong> is open source (MIT). We keep only which connection called which number, for 14 days, to stop abuse. We never record calls. If you type a description, an automated AI system reads it to spot misuse. It never receives your number or location.</p>
+    <p>This is not an official emergency service and does not replace one.</p>
+  </footer>
+</div>
+<audio id="remote" autoplay></audio>
+<script src="/vendor/jssip.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# Render blueprint for the web app on the FREE plan (a preview / trial setup).
+#
+# Free plan limits you should know about:
+#  - the service sleeps after ~15 minutes without traffic (the next visitor waits about a minute),
+#  - there is no persistent disk, so the SQLite database (daily limits, bans, reports) is wiped on every
+#    deploy and restart.
+# For real use, switch to a paid plan and add a disk (see the commented lines) so bans and limits survive.
+#
+# Asterisk and coturn need UDP and cannot run on Render. They run on a separate VPS (see README, "Hosting").
+services:
+  - type: web
+    name: freecall
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    # --- paid plans only: keep the database across deploys ---
+    # plan: starter
+    # disk:
+    #   name: freecall-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # (and set DATA_DIR=/var/data)
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: TRUST_PROXY
+        value: 1
+      - key: TRUNK_TYPE
+        value: gsm-gateway
+      - key: SIP_DOMAIN
+        value: sip.freecall.site
+      - key: SIP_WSS_URL
+        value: wss://sip.freecall.site:8089/ws
+      - key: ARI_URL
+        value: https://sip.freecall.site:8089
+      - key: ARI_USER
+        sync: false
+      - key: ARI_PASS
+        sync: false
+      - key: TURN_URL
+        sync: false
+      - key: TURN_SECRET
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: VPN_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

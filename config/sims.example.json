@@ -1,0 +1,7 @@
+[
+  { "id": "pool-1", "endpoint": "gsm-gateway-1", "dailyCapSeconds": 3000 },
+  { "id": "pool-2", "endpoint": "gsm-gateway-2", "dailyCapSeconds": 3000 },
+  { "id": "pool-3", "endpoint": "gsm-gateway-3", "dailyCapSeconds": 3000 },
+  { "id": "vip-1",  "endpoint": "gsm-gateway-7", "dedicated": true, "dailyCapSeconds": 3600 },
+  { "id": "vip-2",  "endpoint": "gsm-gateway-8", "dedicated": true, "dailyCapSeconds": 3600 }
+]
